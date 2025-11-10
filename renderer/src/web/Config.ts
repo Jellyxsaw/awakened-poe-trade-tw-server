@@ -84,16 +84,16 @@ export async function initConfig () {
 }
 
 export function poeWebApi () {
-  const { language, useIntlSite } = AppConfig()
+  const { realm, useIntlSite } = AppConfig()
   if (useIntlSite) {
     return 'www.pathofexile.com'
   }
-  switch (language) {
-    case 'en': return 'www.pathofexile.com'
-    case 'ru': return 'ru.pathofexile.com'
-    case 'cmn-Hant': return 'pathofexile.tw'
-    case 'ko': return 'poe.game.daum.net'
+  // pc-garena 是台灣伺服器 (Hotcool)
+  if (realm === 'pc-garena') {
+    return 'pathofexile.tw'
   }
+  // 國際伺服器
+  return 'www.pathofexile.com'
 }
 
 export interface Config {
@@ -160,8 +160,8 @@ export const defaultConfig = (): Config => ({
   logKeys: false,
   accountName: '',
   stashScroll: true,
-  language: 'en',
-  realm: 'pc-ggg',
+  language: 'cmn-Hant',
+  realm: 'pc-garena',
   useIntlSite: false,
   fontSize: 16,
   widgets: widgetRegistry.widgets.reduce<widget.Widget[]>((widgets, { widget }) => {

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s c:projectapt-twawakened-poe-trade-tw-servermainsrc 2)",
+      "Bash(nul)",
+      "Bash(dir /s c:projectapt-twawakened-poe-trade-tw-serverrenderersrc 2)",
+      "Bash(curl:*)",
+      "Bash(cat:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

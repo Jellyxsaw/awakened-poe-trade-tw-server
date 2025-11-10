@@ -1,24 +1,12 @@
 <template>
   <div class="max-w-md p-2">
-    <div class="mb-2">
-      <div class="flex-1 mb-1">{{ t(':language') }}</div>
-      <select v-model="language" class="p-1 rounded bg-gray-700 w-24">
-        <option value="en">English</option>
-        <option value="ru">Русский</option>
-        <option value="cmn-Hant">正體中文</option>
-        <option value="ko">한국어</option>
-      </select>
-    </div>
-    <div class="mb-2" v-if="language === 'cmn-Hant'">
-      <div class="flex-1 mb-1">{{ t('realm') }}</div>
-      <div class="flex gap-x-4">
-        <ui-radio v-model="realm" value="pc-ggg">{{ t('realm_intl') }}</ui-radio>
-        <ui-radio v-model="realm" value="pc-garena">{{ t('Hotcool') }}</ui-radio>
+    <div class="mb-4">
+      <div class="flex-1 mb-1">伺服器</div>
+      <div class="flex flex-col gap-y-2">
+        <ui-radio v-model="realm" value="pc-garena">台灣伺服器 (Hotcool)</ui-radio>
+        <ui-radio v-model="realm" value="pc-ggg">國際伺服器 (GGG)</ui-radio>
       </div>
     </div>
-    <ui-checkbox class="mb-4" v-if="language !== 'en' && realm === 'pc-ggg'"
-      v-model="useIntlSite" :disabled="forcedIntlSite"
-      :class="{ 'text-gray-500': forcedIntlSite }">{{ t(':use_intl_site') }} <span class="bg-gray-200 text-gray-900 rounded px-1">www.pathofexile.com</span></ui-checkbox>
     <div class="mb-4 mt-4">
       <div class="flex-1 mb-1">{{ t(':font_size') }}</div>
       <div class="flex gap-1">
@@ -79,26 +67,7 @@ export default defineComponent({
       overlayBackground: configModelValue(() => props.config, 'overlayBackground'),
       clientLog: configModelValue(() => props.config, 'clientLog'),
       gameConfig: configModelValue(() => props.config, 'gameConfig'),
-      language: computed<typeof props.config.language>({
-        get () { return props.config.language },
-        set (value) {
-          props.config.language = value
-          AppConfig().language = value
-          if (value !== 'cmn-Hant') {
-            props.config.realm = 'pc-ggg'
-          }
-          props.config.useIntlSite = (props.config.realm === 'pc-ggg' && value === 'cmn-Hant')
-        }
-      }),
-      realm: computed<typeof props.config.realm>({
-        get () { return props.config.realm },
-        set (value) {
-          props.config.realm = value
-          props.config.useIntlSite = (value === 'pc-ggg' && props.config.language === 'cmn-Hant')
-        }
-      }),
-      useIntlSite: configModelValue(() => props.config, 'useIntlSite'),
-      forcedIntlSite: computed(() => props.config.realm === 'pc-ggg' && props.config.language === 'cmn-Hant'),
+      realm: configModelValue(() => props.config, 'realm'),
       restoreClipboard: configModelValue(() => props.config, 'restoreClipboard'),
       showAttachNotification: configModelValue(() => props.config, 'showAttachNotification'),
       windowTitle: configModelValue(() => props.config, 'windowTitle')
