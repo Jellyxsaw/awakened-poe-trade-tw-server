@@ -5,7 +5,8 @@
       "Bash(nul)",
       "Bash(dir /s c:projectapt-twawakened-poe-trade-tw-serverrenderersrc 2)",
       "Bash(curl:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "WebFetch(domain:github.com)"
     ],
     "deny": [],
     "ask": []
